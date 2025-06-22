@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+body {
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  background-color: #fefefe;
+  color: #000;
+  font-size: 16px;
+  font-family: "SF Pro Text", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+}
