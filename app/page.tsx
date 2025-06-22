@@ -1,6 +1,4 @@
-
-
-let Page = () => {
+const Page = () => {
   return <p></p>
 }
 

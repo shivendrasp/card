@@ -1,13 +1,12 @@
 "use client";
 
 import "./style.css";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { PiMoneyWavyFill } from "react-icons/pi";
 import { IoIosArrowUp } from "react-icons/io";
-import { transform } from "next/dist/build/swc/generated-native";
 
-let Icon = ({
+const Icon = ({
   type,
   isOpen,
   setIsOpen,
@@ -40,7 +39,7 @@ let Icon = ({
   );
 };
 
-let Title = () => {
+const Title = () => {
   return (
     <div className="title">
       <Icon type="money" select={false} bg={true} />
@@ -66,7 +65,7 @@ const chartBarVariants = {
     height: "100%",
     transition: {
       duration: 1.2,
-      ease: [0.22, 1, 0.36, 1],
+      ease: [0.22, 1, 0.36, 1] as const,
       delay: 0.3 + i * 0.02,
     },
   }),
@@ -74,7 +73,7 @@ const chartBarVariants = {
     height: "0%",
     transition: {
       duration: 0.3,
-      ease: [0.4, 0, 0.4, 1],
+      ease: [0.4, 0, 0.4, 1] as const,
     },
   },
 };
@@ -85,21 +84,21 @@ const weekVariants = {
     transition: {
       delay: i * 0.2 + 0.4,
       duration: 0.4,
-      ease: "easeOut",
+      ease: "easeOut" as const,
     },
   }),
   closed: {
     opacity: 0,
     transition: {
       duration: 0.3,
-      ease: [0.4, 0, 0.4, 1],
+      ease: [0.4, 0, 0.4, 1] as const,
     },
   },
 };
 const weeks = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-let Card = () => {
-  let [isOpen, setIsOpen] = useState(false);
+const Card = () => {
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <div className="card">
@@ -159,7 +158,7 @@ let Card = () => {
                       key={i}
                       className="chart-bar"
                       custom={i}
-                      variants={chartBarVariants as any}
+                      variants={chartBarVariants}
                       animate={isOpen ? "open" : "closed"}
                       style={{
                         backgroundColor:
@@ -177,7 +176,7 @@ let Card = () => {
                       className="week-item"
                       key={i}
                       custom={i}
-                      variants={weekVariants as any}
+                      variants={weekVariants}
                       initial="closed"
                       animate={isOpen ? "open" : "closed"}
                     >
